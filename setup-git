@@ -8,7 +8,7 @@ source "$DIR"/common.sh
 git --version &>/dev/null || install_package git
 install_package helix
 
-install_package gh
+install_package gh --cachy=github-cli
 install_package git-absorb
 
 safe_symlink "$DIR"/.gitconfig ~/.gitconfig
