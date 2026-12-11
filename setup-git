@@ -8,6 +8,12 @@ source "$DIR"/common.sh
 git --version &>/dev/null || install_package git
 install_package helix
 
+# Some distros (e.g. Arch/CachyOS) ship only /usr/bin/helix; expose hx via ~/.local/bin (on PATH via .zshrc).
+if ! command -v hx &>/dev/null; then
+	mkdir -p ~/.local/bin
+	safe_symlink "$(command -v helix)" ~/.local/bin/hx
+fi
+
 install_package gh --cachy=github-cli
 install_package git-absorb
 
