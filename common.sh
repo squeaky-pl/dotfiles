@@ -20,6 +20,8 @@ function install_package() {
 		sudo apt-get install -y "$1"
 	elif [ "$OS" = "Fedora" ]; then
 		sudo dnf install -y "$1"
+        elif [ "$OS" = "CachyOS Linux" ]; then
+		sudo pacman -Syu "$1"
 	elif [ "$OS" = "Darwin" ]; then
 		brew install "$1"
 	else
