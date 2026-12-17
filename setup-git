@@ -20,7 +20,5 @@ install_package git-absorb
 safe_symlink "$DIR"/.gitconfig ~/.gitconfig
 safe_symlink "$DIR"/.gitattributes ~/.gitattributes
 
-if [ "$(detect_os)" = "Darwin" ]; then
-	delta --version &>/dev/null || install_package git-delta
-	install_package less
-fi
+delta --version &>/dev/null || install_package git-delta
+install_package less
